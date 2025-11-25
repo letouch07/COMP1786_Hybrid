@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="COMP1786_Hybrid.Views.HikeListPage"
+             Title="Hikes"
+             BackgroundColor="White">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Add" Clicked="OnAddHikeClicked" Order="Primary"/>
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto, Auto, *" Padding="20, 10, 20, 0">
+
+        <Border Grid.Row="0" 
+                StrokeShape="RoundRectangle 10"
+                StrokeThickness="0"
+                BackgroundColor="#F5F5F5"
+                HeightRequest="50">
+            <SearchBar x:Name="HikeSearchBar"
+                       Placeholder="Search..."
+                       PlaceholderColor="#9E9E9E"
+                       TextColor="Black"
+                       BackgroundColor="Transparent"
+                       CancelButtonColor="Black"
+                       TextChanged="OnSearchBarTextChanged"/>
+        </Border>
+
+        <Button Grid.Row="1"
+                Text="Reset Data"
+                TextColor="#D32F2F"
+                BackgroundColor="Transparent"
+                FontSize="12"
+                HorizontalOptions="End"
+                Margin="0, 5, 0, 5"
+                Clicked="OnResetDatabaseClicked"/>
+
+        <CollectionView x:Name="HikeCollection" 
+                        Grid.Row="2"
+                        SelectionMode="Single"
+                        SelectionChanged="OnHikeSelectionChanged">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="15">
+                    <Label Text="No hikes yet" 
+                           TextColor="#BDBDBD" 
+                           FontSize="20" 
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Tap 'Add' to start" 
+                           TextColor="#BDBDBD" 
+                           FontSize="14" 
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Stroke="#EEEEEE"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 12"
+                            BackgroundColor="White"
+                            Padding="16" 
+                            Margin="0, 0, 0, 12">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label Text="{Binding Name}" 
+                                       FontSize="16" 
+                                       FontAttributes="Bold" 
+                                       TextColor="#212121"/>
+                                <Label Text="{Binding Location}" 
+                                       FontSize="13" 
+                                       TextColor="#757575"/>
+                            </VerticalStackLayout>
+
+                            <Label Grid.Column="1" 
+                                   Text="{Binding Date, StringFormat='{0:dd/MM}'}" 
+                                   FontSize="12" 
+                                   TextColor="#BDBDBD" 
+                                   VerticalOptions="Start"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

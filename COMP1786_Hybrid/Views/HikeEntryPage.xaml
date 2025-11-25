@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="COMP1786_Hybrid.Views.HikeEntryPage"
+             Title="New Hike"
+             BackgroundColor="White">
+
+	<ScrollView>
+		<VerticalStackLayout Spacing="20" Padding="24">
+
+			<VerticalStackLayout Spacing="5">
+				<Label Text="NAME *" FontSize="11" TextColor="#9E9E9E" FontAttributes="Bold"/>
+				<Border Stroke="#E0E0E0" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="10,0" HeightRequest="45">
+					<Entry x:Name="NameEntry" Text="{Binding Name}" Placeholder="e.g. Snowdon" TextColor="Black" PlaceholderColor="#BDBDBD"/>
+				</Border>
+			</VerticalStackLayout>
+
+			<VerticalStackLayout Spacing="5">
+				<Label Text="LOCATION *" FontSize="11" TextColor="#9E9E9E" FontAttributes="Bold"/>
+				<Border Stroke="#E0E0E0" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="10,0" HeightRequest="45">
+					<Entry x:Name="LocationEntry" Text="{Binding Location}" Placeholder="e.g. Wales" TextColor="Black" PlaceholderColor="#BDBDBD"/>
+				</Border>
+			</VerticalStackLayout>
+
+			<Grid ColumnDefinitions="*, *" ColumnSpacing="15">
+				<VerticalStackLayout Grid.Column="0" Spacing="5">
+					<Label Text="DATE *" FontSize="11" TextColor="#9E9E9E" FontAttributes="Bold"/>
+					<Border Stroke="#E0E0E0" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="5,0" HeightRequest="45">
+						<DatePicker x:Name="DateInput" Date="{Binding Date}" TextColor="Black"/>
+					</Border>
+				</VerticalStackLayout>
+
+				<VerticalStackLayout Grid.Column="1" Spacing="5">
+					<Label Text="LENGTH (KM) *" FontSize="11" TextColor="#9E9E9E" FontAttributes="Bold"/>
+					<Border Stroke="#E0E0E0" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="10,0" HeightRequest="45">
+						<Entry x:Name="LengthEntry" Text="{Binding Length}" Keyboard="Numeric" TextColor="Black"/>
+					</Border>
+				</VerticalStackLayout>
+			</Grid>
+
+			<VerticalStackLayout Spacing="8">
+				<Label Text="PARKING AVAILABLE *" FontSize="11" TextColor="#9E9E9E" FontAttributes="Bold"/>
+				<StackLayout Orientation="Horizontal" Spacing="20">
+					<RadioButton Content="Yes" Value="Yes" GroupName="Parking" x:Name="ParkingYes" TextColor="Black"/>
+					<RadioButton Content="No" Value="No" GroupName="Parking" x:Name="ParkingNo" TextColor="Black"/>
+				</StackLayout>
+			</VerticalStackLayout>
+
+			<VerticalStackLayout Spacing="5">
+				<Label Text="DIFFICULTY *" FontSize="11" TextColor="#9E9E9E" FontAttributes="Bold"/>
+				<Border Stroke="#E0E0E0" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="5,0" HeightRequest="45">
+					<Picker x:Name="DifficultyPicker" SelectedItem="{Binding Difficulty}" Title="Select..." TextColor="Black" TitleColor="#BDBDBD">
+						<Picker.ItemsSource>
+							<x:Array Type="{x:Type x:String}">
+								<x:String>Easy</x:String>
+								<x:String>Moderate</x:String>
+								<x:String>Hard</x:String>
+								<x:String>Very Hard</x:String>
+							</x:Array>
+						</Picker.ItemsSource>
+					</Picker>
+				</Border>
+			</VerticalStackLayout>
+
+			<VerticalStackLayout Spacing="5">
+				<Label Text="NOTES (OPTIONAL)" FontSize="11" TextColor="#9E9E9E" FontAttributes="Bold"/>
+				<Border Stroke="#E0E0E0" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="10">
+					<Editor x:Name="DescriptionEditor" Text="{Binding Description}" HeightRequest="80" Placeholder="Write description here..." TextColor="Black" PlaceholderColor="#BDBDBD"/>
+				</Border>
+			</VerticalStackLayout>
+
+			<Button Text="SAVE HIKE"
+                    x:Name="SaveButton"
+                    Clicked="OnSaveButtonClicked"
+                    BackgroundColor="#212121"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    HeightRequest="50"
+                    Margin="0, 20, 0, 0"/>
+
+			<Button Text="DELETE HIKE"
+                    x:Name="DeleteButton"
+                    Clicked="OnDeleteButtonClicked"
+                    BackgroundColor="#D32F2F"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    HeightRequest="50"
+                    Margin="0, 10, 0, 20"
+                    IsVisible="False"/>
+
+		</VerticalStackLayout>
+	</ScrollView>
+</ContentPage>
